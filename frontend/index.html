@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#082c2b">
+  <meta name="theme-color" content="#083a31">
+  <link rel="icon" type="image/svg+xml" href="./assets/mangrove-logo.svg">
   <meta name="description" content="Mangrove Guardian — nhận biết ảnh hưởng, phòng ngừa và ứng phó với mực nước biển và môi trường ngập mặn cho Bần chua, Trang, Sú.">
   <title>Mangrove Guardian | Mực nước biển và cây ngập mặn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,14 +126,10 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
 }
 
 .brand-symbol {
-  display: grid;
-  place-items: center;
-  background: var(--deep);
-  color: var(--lime);
-  border-radius: 12px;
-  width: 42px;
-  height: 42px;
-  box-shadow: 0 4px 12px rgba(9, 50, 45, 0.14);
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
 }
 
 .brand-lines strong {
@@ -145,7 +142,8 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
 }
 
 .brand-lines strong span {
-  color: #2f855a;
+  display: block;
+  color: #127d52;
 }
 
 .brand-lines small {
@@ -2413,9 +2411,8 @@ input[type=date]:focus {
     margin-bottom: 10px;
   }
   .brand-symbol {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 40px;
+    height: 40px;
   }
   .brand-lines strong {
     font-size: 15px;
@@ -4180,7 +4177,7 @@ window.MG_ENV = {
     return `<div class="app-bg"><div class="layout">
       <header class="topbar">
         <button class="identity" type="button" data-act="home" aria-label="Home">
-          <span class="brand-symbol">${icon('brand', 26)}</span>
+          <img class="brand-symbol" src="./assets/mangrove-logo.svg" width="48" height="48" alt="">
           <span class="brand-lines"><strong>MANGROVE <span>GUARDIAN</span></strong><small>${esc(tr('edition'))}</small></span>
         </button>
         <div class="top-actions">

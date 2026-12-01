@@ -244,7 +244,7 @@
     return `<div class="app-bg"><div class="layout">
       <header class="topbar">
         <button class="identity" type="button" data-act="home" aria-label="Home">
-          <span class="brand-symbol">${icon('brand', 26)}</span>
+          <img class="brand-symbol" src="./assets/mangrove-logo.svg" width="48" height="48" alt="">
           <span class="brand-lines"><strong>MANGROVE <span>GUARDIAN</span></strong><small>${esc(tr('edition'))}</small></span>
         </button>
         <div class="top-actions">

@@ -113,14 +113,10 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
 }
 
 .brand-symbol {
-  display: grid;
-  place-items: center;
-  background: var(--deep);
-  color: var(--lime);
-  border-radius: 12px;
-  width: 42px;
-  height: 42px;
-  box-shadow: 0 4px 12px rgba(9, 50, 45, 0.14);
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
 }
 
 .brand-lines strong {
@@ -133,7 +129,8 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
 }
 
 .brand-lines strong span {
-  color: #2f855a;
+  display: block;
+  color: #127d52;
 }
 
 .brand-lines small {
@@ -2401,9 +2398,8 @@ input[type=date]:focus {
     margin-bottom: 10px;
   }
   .brand-symbol {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 40px;
+    height: 40px;
   }
   .brand-lines strong {
     font-size: 15px;
