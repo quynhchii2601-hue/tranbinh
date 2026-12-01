@@ -410,8 +410,8 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
 }
 
 .hero-info {
-  width: 292px;
-  flex: 0 0 292px;
+  width: 348px;
+  flex: 0 0 348px;
   background: rgba(6, 33, 30, 0.84);
   color: #ffffff;
   border: 1px solid rgba(214, 245, 224, 0.24);
@@ -432,22 +432,7 @@ svg.mg-icon.mission-icon [opacity="0.2"] {
   font-size: 14px;
   line-height: 1.58;
   color: #e4f0e9;
-  margin: 8px 0 14px;
-}
-
-.info-line {
-  display: block;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.18);
-  margin-bottom: 10px;
-}
-
-.hero-info small {
-  display: block;
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  color: #cce7d8;
-  font-weight: 600;
+  margin: 8px 0 0;
 }
 
 .hero-bottom {
@@ -4237,8 +4222,6 @@ window.MG_ENV = {
         <div class="hero-info">
           <span class="info-title">${esc(tr('loopTag'))}</span>
           <p>${esc(tr('missionBody'))}</p>
-          <span class="info-line"></span>
-          <small>${D.species.map(sp => esc(localized(sp).title)).join(' · ')}</small>
         </div>
       </div>
       <div class="hero-bottom">

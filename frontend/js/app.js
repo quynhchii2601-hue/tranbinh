@@ -286,8 +286,6 @@
         <div class="hero-info">
           <span class="info-title">${esc(tr('loopTag'))}</span>
           <p>${esc(tr('missionBody'))}</p>
-          <span class="info-line"></span>
-          <small>${D.species.map(sp => esc(localized(sp).title)).join(' · ')}</small>
         </div>
       </div>
       <div class="hero-bottom">
