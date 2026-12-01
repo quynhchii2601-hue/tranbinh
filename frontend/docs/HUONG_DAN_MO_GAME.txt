@@ -1,0 +1,19 @@
+MANGROVE GUARDIAN V5 - HUONG DAN NHANH
+
+A. CHAY THU TREN 1 MAY
+1. Giai nen ZIP va mo thu muc goc du an trong VS Code.
+2. Mo frontend/index.html bang Live Server.
+3. Chon loai cay, khu vuc, do man, lam 5 nhiem vu.
+
+B. DE NHIET NGUOI CUNG CHOI BANG QR
+1. Tao project Supabase va chay backend/data/supabase_v5.sql trong SQL Editor.
+2. Lay Project URL va PUBLISHABLE key (khong dung secret/service_role).
+3. Dien supabaseUrl va supabaseAnonKey vao khoi window.MG_CONFIG trong frontend/index.html. Co the de publicSiteUrl rong.
+4. Tai thu muc frontend/ len https://app.netlify.com/drop/.
+5. Tren may chieu mo https://LINK-WEBSITE.netlify.app/?view=host&event=HP2026
+6. Nguoi tham du quet QR -> dat biet danh -> bat dau trong -> cay se xuat hien tren man hinh chung.
+7. Moi ~4 giay man hinh may chieu tu cap nhat. Co the doi ma phong tren man hinh host.
+
+Luu y: Chi nhan Go Live / Live Server thi moi dien thoai CHUA chia se du lieu voi nhau.
+Can ca Supabase va URL HTTPS cong khai de QR hoat dong dung nhu mong muon.
+Xem docs/README_VI.md tu thu muc goc du an de biet cac buoc chi tiet.
