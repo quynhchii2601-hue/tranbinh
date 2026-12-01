@@ -29,6 +29,12 @@
   letter-spacing: .15em;
 }
 .create-room-panel .button { min-height: 44px; text-decoration: none; }
+#custom-code { margin-bottom: 4px; text-transform: uppercase; }
+.create-room-hint {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+}
 .create-room-result:not([hidden]) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

@@ -28,7 +28,9 @@ alter table public.mg_activity
   add constraint mg_activity_registered_room
   foreign key (event_code) references mg_private.rooms(code);
 
-create or replace function public.mg_create_room(p_pin text)
+-- Remove the old overload so requests with only p_pin resolve to the default.
+drop function if exists public.mg_create_room(text);
+create or replace function public.mg_create_room(p_pin text, p_code text default null)
 returns jsonb
 language plpgsql
 security definer
@@ -37,6 +39,7 @@ as $$
 declare
   access_row mg_private.room_access%rowtype;
   current_time_value timestamptz := clock_timestamp();
+  requested_code text := nullif(btrim(p_code), '');
   room_code text;
 begin
   if p_pin is null or p_pin !~ '^[0-9]{6}$' then
@@ -62,6 +65,18 @@ begin
     return jsonb_build_object('status', 'invalid');
   end if;
 
+  if requested_code is not null then
+    if requested_code !~ '^[A-Za-z0-9]{4,16}$' then
+      return jsonb_build_object('status', 'invalid_code');
+    end if;
+    room_code := upper(requested_code);
+    insert into mg_private.rooms(code) values (room_code) on conflict do nothing;
+    if not found then
+      return jsonb_build_object('status', 'code_taken');
+    end if;
+    return jsonb_build_object('status', 'created', 'code', room_code);
+  end if;
+
   loop
     room_code := 'HP' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
     insert into mg_private.rooms(code) values (room_code) on conflict do nothing;
@@ -71,8 +86,8 @@ begin
 end;
 $$;
 
-revoke all on function public.mg_create_room(text) from public, anon, authenticated;
-grant execute on function public.mg_create_room(text) to anon;
+revoke all on function public.mg_create_room(text, text) from public, anon, authenticated;
+grant execute on function public.mg_create_room(text, text) to anon;
 notify pgrst, 'reload schema';
 
 commit;

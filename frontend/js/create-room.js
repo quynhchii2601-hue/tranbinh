@@ -5,6 +5,7 @@
   const byId = id => document.getElementById(id);
   const form = byId('create-room-form');
   const pin = byId('room-pin');
+  const customCode = byId('custom-code');
   const submit = byId('create-button');
   const message = byId('room-message');
   const english = (() => {
@@ -24,12 +25,15 @@
       'back-link': 'Back to the shared forest',
       'room-title': 'Create a room',
       'room-instructions': 'Enter the six-digit password to create a room code and QR code.',
+      'custom-code-label': 'Custom room code',
+      'custom-code-hint': 'Use 4–16 letters or digits. Leave it blank for an automatic code.',
       'pin-label': 'Six-digit password',
       'create-button': 'Verify and create room',
       'scan-instructions': 'Scan the QR code to open the game for this room.',
       'player-link': 'Open player link',
       'copy-link': 'Copy link',
-      'host-link': 'View shared forest'
+      'host-link': 'View shared forest',
+      'another-room': 'Create another room'
     };
     for (const [id, label] of Object.entries(labels)) byId(id).textContent = label;
     byId('room-qr').alt = 'QR code to join the game';
@@ -80,6 +84,12 @@
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    const requested = customCode.value.trim();
+    if (requested && !/^[A-Za-z0-9]{4,16}$/.test(requested)) {
+      showMessage(text('Mã phòng phải có 4–16 chữ cái hoặc chữ số.', 'Use 4–16 letters or digits for the room code.'), true);
+      customCode.focus();
+      return;
+    }
     submit.disabled = true;
     showMessage(text('Đang tạo phòng…', 'Creating room…'));
     const key = cfg.supabaseAnonKey;
@@ -89,7 +99,7 @@
       const response = await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/mg_create_room', {
         method: 'POST',
         headers,
-        body: JSON.stringify({ p_pin: pin.value })
+        body: JSON.stringify({ p_pin: pin.value, p_code: requested.toUpperCase() || null })
       });
       if (!response.ok) throw new Error('Room service failed');
       const result = await response.json();
@@ -99,6 +109,12 @@
       } else if (result.status === 'invalid') {
         showMessage(text('Mật khẩu chưa đúng.', 'Incorrect password.'), true);
         pin.select();
+      } else if (result.status === 'code_taken') {
+        showMessage(text('Mã phòng này đã được dùng. Hãy chọn mã khác.', 'This room code is taken. Choose another one.'), true);
+        customCode.select();
+      } else if (result.status === 'invalid_code') {
+        showMessage(text('Mã phòng phải có 4–16 chữ cái hoặc chữ số.', 'Use 4–16 letters or digits for the room code.'), true);
+        customCode.select();
       } else if (result.status === 'limited') {
         showMessage(text('Bạn đã thử quá nhiều lần. Hãy chờ một phút.', 'Too many attempts. Please wait one minute.'), true);
       } else {

@@ -22,6 +22,9 @@
       <h1 id="room-title">Tạo phòng mới</h1>
       <form id="create-room-form" method="post">
         <p id="room-instructions">Nhập mật khẩu 6 số để tạo mã phòng và mã QR.</p>
+        <label for="custom-code" id="custom-code-label">Mã phòng tự chọn</label>
+        <input id="custom-code" type="text" autocapitalize="characters" maxlength="16" spellcheck="false" autocomplete="off" aria-describedby="custom-code-hint">
+        <small id="custom-code-hint" class="create-room-hint">Dùng 4–16 chữ cái hoặc chữ số. Để trống để tạo mã tự động.</small>
         <label for="room-pin" id="pin-label">Mật khẩu 6 số</label>
         <input id="room-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
         <button class="button button-emerald" id="create-button" type="submit">Xác thực và tạo phòng</button>
@@ -38,6 +41,7 @@
         <div class="create-room-actions">
           <button class="button button-outline" id="copy-link" type="button">Sao chép liên kết</button>
           <a class="button button-emerald" id="host-link" href="./?view=host">Xem Khu rừng chung</a>
+          <a class="button button-outline" id="another-room" href="./create-room.html">Tạo phòng khác</a>
         </div>
       </section>
       <p id="room-message" role="status"></p>
