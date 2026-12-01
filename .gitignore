@@ -2,3 +2,4 @@
 Thumbs.db
 .vscode/.ropeproject
 node_modules/
+supabase/.temp/

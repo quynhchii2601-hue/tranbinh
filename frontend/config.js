@@ -4,8 +4,8 @@
  * Dùng Publishable key (sb_publishable_...), KHÔNG BAO GIỜ dùng secret/service_role.
  */
 window.MG_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  publicSiteUrl: "",
+  supabaseUrl: "https://bkcawgvaauqziaydgwww.supabase.co",
+  supabaseAnonKey: "sb_publishable_OOuYotVnURKXUj1Q4ZAK9Q_Z0f7jbaj",
+  publicSiteUrl: "https://quynhchii2601-hue.github.io/tranbinh/",
   eventCode: "HP2026"
 };
