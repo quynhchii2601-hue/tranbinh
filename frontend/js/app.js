@@ -509,7 +509,6 @@
             <div class="room-actions">
               <button class="button button-emerald" type="button" data-act="room-open">${esc(tr('joinRoom'))}</button>
               <button class="button button-outline" type="button" data-act="room-new">${esc(tr('newRoom'))}</button>
-              <button class="button button-outline" type="button" data-act="refresh" aria-label="${esc(tr('refresh'))}">${icon('refresh', 16)} <span>${esc(tr('refresh'))}</span></button>
             </div>
           </div>
         </div>
@@ -671,7 +670,6 @@
       case 'start': start(); break;
       case 'next': next(); break;
       case 'restart': changePage('setup'); break;
-      case 'refresh': loadHost(); break;
       case 'room-open': switchRoom(); break;
       case 'room-new': createRoom(); break;
       case 'copy':
