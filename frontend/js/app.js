@@ -8,9 +8,6 @@
   const q = new URLSearchParams(location.search);
   const eventCode = (q.get('event') || cfg.eventCode || 'HP2026').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16) || 'HP2026';
   const connected = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
-  const baseUrl = cfg.publicSiteUrl ? new URL(cfg.publicSiteUrl, location.href) : new URL(location.href);
-  const isPublicSite = (baseUrl.protocol === 'https:' && !['localhost', '127.0.0.1', '0.0.0.0'].includes(baseUrl.hostname) && !baseUrl.hostname.endsWith('.local'));
-  const shareReady = isPublicSite && connected;
   const now = new Date();
   const initialDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const savedLang = (() => { try { return localStorage.getItem('mg-lang-v5') || localStorage.getItem('mg-lang-v4'); } catch { return null; } })();
@@ -93,7 +90,6 @@
     return `<details class="species-question-sources"><summary>${state.lang === 'vi' ? 'Nguồn tham khảo' : 'References'}</summary>${refs.map(ref => ref.url ? `<p><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)} ${icon('external', 13)}</a></p>` : `<p>${esc(ref.label)}</p>`).join('')}</details>`;
   }
 
-  const playUrl = (() => { const u = new URL(baseUrl.href); u.search = ''; u.hash = ''; u.searchParams.set('event', eventCode); return u.href; })();
 
   const E = window.MG_ENV;
   const ev = k => E.text[state.lang][k] || k;
@@ -476,12 +472,6 @@
     const u = new URL(location.href); u.search = ''; u.searchParams.set('event', code); u.searchParams.set('view', 'host');
     location.assign(u.href);
   }
-  function createRoom() {
-    const code = 'HP' + Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[^A-Z0-9]/g, '').padEnd(6, '7');
-    const u = new URL(location.href); u.search = ''; u.searchParams.set('event', code); u.searchParams.set('view', 'host');
-    location.assign(u.href);
-  }
-
   function host() {
     const rows = state.hostRows;
     const count = rows.length;
@@ -490,7 +480,6 @@
     const growing = rows.filter(r => r.stage === 'plant');
     const alive = finished.filter(r => r.survived).length;
     const survivalRate = finished.length ? `${Math.round(100 * alive / finished.length)}%` : '—';
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=10&data=${encodeURIComponent(playUrl)}`;
     const slots = Math.max(60, Math.min(120, Math.ceil(count / 10) * 10));
     const statusIcon = st => (st === 'growing' ? 'plant' : st === 'alive' ? 'brand' : 'wiltedPlant');
     const statusLabel = st => (st === 'growing' ? tr('growing') : st === 'alive' ? tr('stillAlive') : tr('didNotSurvive'));
@@ -507,7 +496,7 @@
             <label class="room-code-field"><span>${esc(tr('roomCode'))}</span><input id="room-input" maxlength="16" value="${esc(eventCode)}" aria-label="${esc(tr('roomCode'))}" spellcheck="false"></label>
             <div class="room-actions">
               <button class="button button-emerald" type="button" data-act="room-open">${esc(tr('joinRoom'))}</button>
-              <button class="button button-outline" type="button" data-act="room-new">${esc(tr('newRoom'))}</button>
+              <a class="button button-outline room-create-link" href="./create-room.html?event=${encodeURIComponent(eventCode)}">${esc(tr('newRoom'))}</a>
             </div>
           </div>
         </div>
@@ -524,20 +513,6 @@
           <div class="forest-map"><div class="forest-grid">${Array.from({ length: slots }, (_, i) => `<div class="forest-cell ${rows[i] ? 'occupied' : ''} ${rows[i]?.stage === 'plant' ? 'growing' : ''} ${rows[i]?.stage === 'finish' && !rows[i]?.survived ? 'withered' : ''}" title="${rows[i] ? esc(rows[i].nickname) : ''}">${rows[i] ? photo(referenceTreePhoto(rows[i].species), find(D.species, rows[i].species).latin) : ''}</div>`).join('')}</div></div>
         </section>
         <aside class="host-sidebar">
-          <div class="qr-card panel">
-            ${shareReady ? `<img src="${esc(qrSrc)}" alt="QR Mangrove Guardian" width="88" height="88" loading="lazy">` : `<div class="qr-icon-box">${icon('qr', 28)}</div>`}
-            <div class="qr-card-body">
-              <div class="qr-card-head">
-                <strong>${esc(tr(shareReady ? 'scan' : 'roomCode'))}</strong>
-                <span class="qr-code-label">${esc(eventCode)}</span>
-              </div>
-              <small>${esc(shareReady ? tr('qrHelp') : tr('qrRoomHint'))}</small>
-              <div class="qr-actions">
-                <button class="button button-outline button-sm" type="button" data-act="copy">${icon('copy', 15)} <span>${esc(tr('copy'))}</span></button>
-                ${shareReady ? `<a href="${esc(playUrl)}" class="event-link" target="_blank" rel="noopener noreferrer">${esc(playUrl)}</a>` : ''}
-              </div>
-            </div>
-          </div>
           <section class="panel activity-panel">
             <div class="block-title"><h2>${esc(tr('recent'))}</h2><p>${esc(tr('recentSub'))}</p></div>
             <div class="activities" tabindex="0" aria-label="${esc(tr('recent'))}">${rows.length ? rows.slice(0, 12).map(row => {
@@ -670,11 +645,6 @@
       case 'next': next(); break;
       case 'restart': changePage('setup'); break;
       case 'room-open': switchRoom(); break;
-      case 'room-new': createRoom(); break;
-      case 'copy':
-        if (navigator.clipboard?.writeText) { navigator.clipboard.writeText(playUrl).then(() => toast(tr('linkCopied'))).catch(() => toast(tr('linkFail'))); }
-        else { toast(tr('linkFail')); }
-        break;
     }
   });
   root.addEventListener('keydown', evt => { if (evt.key === 'Enter' && evt.target?.id === 'room-input') { evt.preventDefault(); switchRoom(); } });

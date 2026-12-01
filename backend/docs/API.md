@@ -99,3 +99,8 @@ Client gửi `score = 20 × correct` và `correct ≤ total`. Đây là quy tắ
 Lỗi HTTP có thể mang JSON của Supabase hoặc PostgREST với các trường như `message`, `code`, `details`, `hint`. Frontend hiện dùng mã HTTP và phần đầu thân phản hồi để ghi thông tin lỗi. Các mã ở trên dùng để chẩn đoán và có thể tùy theo lớp trả lỗi.
 
 [OpenAPI](openapi.yaml) mô tả đúng phạm vi được frontend dùng. Tạo phòng, tính điểm và điều khiển Đua cứu rừng diễn ra trên trình duyệt. Xem [tích hợp frontend](../../frontend/docs/README.md#tích-hợp-màn-hình-hội-thảo) để biết gọi API ở bước nào.
+# Tạo phòng bằng mã PIN
+
+`POST /rest/v1/rpc/mg_create_room` nhận JSON `{"p_pin":"<mã 6 số>"}` và dùng header `apikey` như API hoạt động. Phản hồi `created` kèm `code`, hoặc `invalid`, `limited` hay `unavailable`. Mã PIN được xác thực trong cơ sở dữ liệu và chỉ lưu dưới dạng băm trong schema riêng.
+
+Áp dụng [migration tạo phòng](../data/supabase_room_creation.sql) sau schema hoạt động. Quản trị viên cấu hình bản ghi `mg_private.room_access` với `id = 1` và `pin_hash` tạo bằng `extensions.crypt(<PIN>, extensions.gen_salt('bf', 10))`. Migration đăng ký lại các mã đã có lượt chơi và mã mặc định `HP2026`. Lượt chơi mới chỉ đồng bộ với mã đã đăng ký.

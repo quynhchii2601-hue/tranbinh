@@ -26,7 +26,7 @@ jobs:
       - name: Collect website files
         run: |
           mkdir -p _site
-          cp frontend/index.html frontend/config.js _site/
+          cp frontend/index.html frontend/create-room.html frontend/config.js _site/
           cp -r frontend/assets frontend/css frontend/data frontend/js _site/
       - uses: actions/upload-pages-artifact@v3
         with:
