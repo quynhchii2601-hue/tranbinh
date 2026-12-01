@@ -7,8 +7,8 @@ window.MG_I18N = {
     navHost: 'Khu rừng chung',
     navGame: 'Về trò chơi',
     heroLabel: 'Trải nghiệm khoa học tương tác',
-    heroTitle1: 'Chọn đúng cây.',
-    heroTitle2: 'Trồng đúng nơi.',
+    heroTitle1: 'Chọn đúng cây',
+    heroTitle2: 'Trồng đúng nơi',
     heroBody: 'Chọn khu vực, khảo sát điều kiện môi trường và chăm sóc cây ngập mặn qua 5 tình huống thực tế.',
     start: 'Bắt đầu trồng cây',
     explore: 'Xem khu rừng chung',
@@ -99,7 +99,15 @@ window.MG_I18N = {
     roomInvalid: 'Mã phòng cần 4–16 ký tự chữ hoặc số.',
     stormLabel: 'Bão mạnh',
     sourceSite: 'Nguồn ảnh minh họa',
-    environmentFocus: 'Mực nước & môi trường'
+    environmentFocus: 'Mực nước & môi trường',
+    filterAll: 'Tất cả',
+    emptyPlot: 'Ô trống',
+    localMode: 'Lưu cục bộ trên thiết bị',
+    plantFirst: 'Trồng cây đầu tiên',
+    plotDetailHint: 'Bấm vào một ô cây để xem thông tin chi tiết.',
+    speciesLabel: 'Loài cây',
+    siteLabel: 'Khu vực',
+    healthLabel: 'Sức khỏe'
   },
   en: {
     edition: 'Hai Phong Edition',
@@ -108,8 +116,8 @@ window.MG_I18N = {
     navHost: 'Shared forest',
     navGame: 'Back to game',
     heroLabel: 'Interactive Science Experience',
-    heroTitle1: 'Choose the right tree.',
-    heroTitle2: 'Plant it in the right place.',
+    heroTitle1: 'Choose the right tree',
+    heroTitle2: 'Plant it in the right place',
     heroBody: 'Select a coastal site, survey environmental conditions, and care for your mangrove seedling through five challenges.',
     start: 'Start planting',
     explore: 'Explore shared forest',
@@ -200,6 +208,14 @@ window.MG_I18N = {
     roomInvalid: 'Room code must contain 4–16 letters or digits.',
     stormLabel: 'Storm warning',
     sourceSite: 'Photo credits',
-    environmentFocus: 'Water levels & environment'
+    environmentFocus: 'Water levels & environment',
+    filterAll: 'All',
+    emptyPlot: 'Empty plot',
+    localMode: 'Local device mode',
+    plantFirst: 'Plant first tree',
+    plotDetailHint: 'Select a planted plot to inspect session details.',
+    speciesLabel: 'Species',
+    siteLabel: 'Site',
+    healthLabel: 'Health'
   }
 };
