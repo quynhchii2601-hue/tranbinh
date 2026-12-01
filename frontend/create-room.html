@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/create-room.css">
   <script defer src="./config.js"></script>
-  <script defer src="./js/create-room.js"></script>
+  <script defer src="./js/create-room.js?v=2"></script>
 </head>
 <body>
   <main class="create-room-page">
@@ -20,14 +20,20 @@
     </header>
     <section class="panel create-room-panel" aria-labelledby="room-title">
       <h1 id="room-title">Tạo phòng mới</h1>
-      <form id="create-room-form" method="post">
-        <p id="room-instructions">Nhập mật khẩu 6 số để tạo mã phòng và mã QR.</p>
-        <label for="custom-code" id="custom-code-label">Mã phòng tự chọn</label>
-        <input id="custom-code" type="text" autocapitalize="characters" maxlength="16" spellcheck="false" autocomplete="off" aria-describedby="custom-code-hint">
-        <small id="custom-code-hint" class="create-room-hint">Dùng 4–16 chữ cái hoặc chữ số. Để trống để tạo mã tự động.</small>
+      <form id="room-unlock-form" method="post">
+        <p id="room-instructions">Nhập mật khẩu 6 số để mở trang tạo phòng.</p>
         <label for="room-pin" id="pin-label">Mật khẩu 6 số</label>
         <input id="room-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
-        <button class="button button-emerald" id="create-button" type="submit">Xác thực và tạo phòng</button>
+        <button class="button button-emerald" id="unlock-button" type="submit">Xác thực mật khẩu</button>
+      </form>
+      <form id="create-room-form" method="post" hidden>
+        <label for="custom-code" id="custom-code-label">Mã phòng tự chọn</label>
+        <input id="custom-code" type="text" autocapitalize="characters" maxlength="16" spellcheck="false" autocomplete="off" aria-describedby="custom-code-hint">
+        <small id="custom-code-hint" class="create-room-hint">Dùng 4–16 chữ cái hoặc chữ số.</small>
+        <div class="create-room-actions">
+          <button class="button button-emerald" id="create-button" type="submit">Tự đặt mã phòng</button>
+          <button class="button button-outline" id="auto-button" type="button">Tạo mã tự động</button>
+        </div>
       </form>
       <section id="room-result" class="create-room-result" hidden>
         <div class="create-room-qr">

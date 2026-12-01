@@ -30,7 +30,8 @@ alter table public.mg_activity
 
 -- Remove the old overload so requests with only p_pin resolve to the default.
 drop function if exists public.mg_create_room(text);
-create or replace function public.mg_create_room(p_pin text, p_code text default null)
+drop function if exists public.mg_create_room(text, text);
+create or replace function public.mg_create_room(p_pin text, p_code text default null, p_verify_only boolean default false)
 returns jsonb
 language plpgsql
 security definer
@@ -64,6 +65,9 @@ begin
   if extensions.crypt(p_pin, access_row.pin_hash) <> access_row.pin_hash then
     return jsonb_build_object('status', 'invalid');
   end if;
+  if p_verify_only then
+    return jsonb_build_object('status', 'verified');
+  end if;
 
   if requested_code is not null then
     if requested_code !~ '^[A-Za-z0-9]{4,16}$' then
@@ -86,8 +90,8 @@ begin
 end;
 $$;
 
-revoke all on function public.mg_create_room(text, text) from public, anon, authenticated;
-grant execute on function public.mg_create_room(text, text) to anon;
+revoke all on function public.mg_create_room(text, text, boolean) from public, anon, authenticated;
+grant execute on function public.mg_create_room(text, text, boolean) to anon;
 notify pgrst, 'reload schema';
 
 commit;
